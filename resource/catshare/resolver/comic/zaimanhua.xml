@@ -360,7 +360,7 @@
                 <tag>indexWebsite</tag>
                 <type>0</type>
                 <checkText>null</checkText>
-                <offset>_TEXT*0|[_ADD-R_]*/|[_ADD-R_]*{Accept*#U0#Connection*keep-alive#U0#User-Agent*PostmanRuntime#U0#authorization*Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3OTUyNDg0ODgsImlhdCI6MTc5MjY1NjQ4OCwianRpIjoiNThmNDU2NDgtZWI5Yy00NDQ1LTkyYjAtZTU1M2VmNGIxOTI4IiwibmJmIjoxNzkyNjU2NDg4LCJzZXNzaW9uX2lhdCI6MTc5MjY1NjQ4OCwic3ViIjoiem1oXzQyNTExMSIsInVpZCI6NDI1MTExLCJ1c2VyX2xldmVsIjoxfQ.a_AEXoYAdwyOGihBZGdQKUnTFo4TpBu6TwAx3bZPEm0}</offset>
+                <offset>_TEXT*0|[_ADD-R_]*/|[_ADD-R_]*{Accept*#U0#Connection*keep-alive#U0#User-Agent*PostmanRuntime#U0#authorization*Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3OTg1Mjk2NjgsImlhdCI6MTc5NTkzNzY2OCwianRpIjoiNjVjZjI5MjUtMGFlMi00M2Q5LTk4ZmMtNjhhNTVhNTFmYzdlIiwibmJmIjoxNzk1OTM3NjY4LCJzZXNzaW9uX2lhdCI6MTc5NTkzNzY2OCwic3ViIjoiem1oXzQyNTExMSIsInVpZCI6NDI1MTExLCJ1c2VyX2xldmVsIjoxfQ.J6j5Ge5piTMit38BTGdMJm2OOi_sXcdhrypGOXZQZSM}</offset>
             </module>
             
             <module>
@@ -408,7 +408,7 @@
             <parseType>html</parseType>
             <device>pc</device>
             <imageInnerHeader>null</imageInnerHeader>
-            <urlFormatParam>_TEXT*0|[_REPL_]/detail/*/chapter/|[_REPL_]?_v=15*|[_ADD-R_]*{Accept*#U0#Connection*keep-alive#U0#User-Agent*PostmanRuntime#U0#authorization*Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3OTUyNDg0ODgsImlhdCI6MTc5MjY1NjQ4OCwianRpIjoiNThmNDU2NDgtZWI5Yy00NDQ1LTkyYjAtZTU1M2VmNGIxOTI4IiwibmJmIjoxNzkyNjU2NDg4LCJzZXNzaW9uX2lhdCI6MTc5MjY1NjQ4OCwic3ViIjoiem1oXzQyNTExMSIsInVpZCI6NDI1MTExLCJ1c2VyX2xldmVsIjoxfQ.a_AEXoYAdwyOGihBZGdQKUnTFo4TpBu6TwAx3bZPEm0}</urlFormatParam>
+            <urlFormatParam>_TEXT*0|[_REPL_]/detail/*/chapter/|[_REPL_]?_v=15*|[_ADD-R_]*{Accept*#U0#Connection*keep-alive#U0#User-Agent*PostmanRuntime#U0#authorization*Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3OTg1Mjk2NjgsImlhdCI6MTc5NTkzNzY2OCwianRpIjoiNjVjZjI5MjUtMGFlMi00M2Q5LTk4ZmMtNjhhNTVhNTFmYzdlIiwibmJmIjoxNzk1OTM3NjY4LCJzZXNzaW9uX2lhdCI6MTc5NTkzNzY2OCwic3ViIjoiem1oXzQyNTExMSIsInVpZCI6NDI1MTExLCJ1c2VyX2xldmVsIjoxfQ.J6j5Ge5piTMit38BTGdMJm2OOi_sXcdhrypGOXZQZSM}</urlFormatParam>
             <imageFormatParam>null</imageFormatParam>
             <dataFormatParam>null</dataFormatParam>
             <runJS>null</runJS>
