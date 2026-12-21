@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个简洁的 XML 特殊符号转义工具，可将五个 XML 特殊符号一键转换为对应的转义字符，所有处理均在浏览器本地完成。">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>XML 特殊符号转义工具</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c6855'/%3E%3Cpath d='M24 21 13 32l11 11M40 21l11 11-11 11M36 15l-8 34' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f0e9;
+      --surface: #fffefa;
+      --surface-soft: #f8f9f5;
+      --surface-result: #f6faf7;
+      --ink: #1b2822;
+      --ink-soft: #35453e;
+      --muted: #5f6d65;
+      --line: #dce2db;
+      --line-strong: #c7d1c9;
+      --accent: #0c6855;
+      --accent-strong: #085443;
+      --accent-soft: #e7f3ed;
+      --accent-line: #b6d9cc;
+      --warning: #8f5110;
+      --danger: #9f3d33;
+      --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --font-mono: "Cascadia Code", "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+      --shadow-card: 0 30px 70px -38px rgba(24, 58, 46, .35), 0 4px 14px rgba(24, 58, 46, .05);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background:
+        radial-gradient(55rem 30rem at 4% -10%, rgba(12, 104, 85, .11), transparent 65%),
+        radial-gradient(46rem 28rem at 102% 0%, rgba(204, 145, 86, .11), transparent 66%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(27, 40, 34, .13) .7px, transparent .7px);
+      background-size: 22px 22px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 52%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 52%);
+    }
+
+    ::selection {
+      color: #12251d;
+      background: #cfe7dd;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(26px, 3.8vw, 38px) clamp(16px, 4vw, 36px) 24px;
+    }
+
+    /* 标题区 */
+    .hero {
+      margin: 0 0 clamp(16px, 2vw, 22px);
+    }
+
+    .hero-title {
+      margin: 0;
+      color: #17241f;
+      font-size: clamp(22px, 1.8vw, 26px);
+      font-weight: 750;
+      line-height: 1.3;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+    }
+
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      max-width: 620px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    /* 转换卡片 */
+    .converter {
+      padding: clamp(16px, 2.4vw, 26px);
+      background: var(--surface);
+      border: 1px solid rgba(203, 213, 205, .9);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rulebar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px 15px;
+      margin-bottom: 20px;
+    }
+
+    .rulebar-label {
+      flex: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .08em;
+    }
+
+    .rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .rule {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px 5px 8px;
+      line-height: 1;
+      white-space: nowrap;
+      background: #f3f6f2;
+      border: 1px solid #e2e8e1;
+      border-radius: 8px;
+    }
+
+    .rule code {
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .rule .rule-entity {
+      color: var(--accent);
+    }
+
+    .rule-arrow {
+      color: #84928a;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* 左右编辑区 */
+    .editors {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .editor {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .editor:focus-within {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(12, 104, 85, .1);
+    }
+
+    .editor--result {
+      background: var(--surface-result);
+    }
+
+    .editor--result:focus-within {
+      background: #fbfdfb;
+    }
+
+    .editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 18px 0;
+    }
+
+    .editor-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.5;
+      letter-spacing: .01em;
+      cursor: text;
+    }
+
+    .editor--result .editor-title {
+      cursor: default;
+    }
+
+    .editor-index {
+      display: inline-grid;
+      place-items: center;
+      min-width: 27px;
+      height: 21px;
+      padding: 0 6px;
+      color: #52655b;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .06em;
+      background: #e8efe9;
+      border-radius: 6px;
+    }
+
+    .editor--result .editor-index {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .char-count {
+      color: #6c7b72;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .01em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .editor textarea {
+      display: block;
+      flex: 1 1 auto;
+      width: 100%;
+      height: clamp(220px, 27vw, 300px);
+      min-height: 180px;
+      padding: 11px 18px 18px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.7;
+      resize: none;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      caret-color: var(--accent);
+      tab-size: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .editor textarea::placeholder {
+      color: #7f8d85;
+      opacity: 1;
+    }
+
+    .editor textarea::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .editor textarea::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .editor textarea::-webkit-scrollbar-thumb {
+      background: #c8d2ca;
+      background-clip: content-box;
+      border: 3px solid transparent;
+      border-radius: 99px;
+    }
+
+    /* 操作区 */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 20px;
+    }
+
+    .button-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 118px;
+      min-height: 48px;
+      padding: 0 24px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: .01em;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
+    }
+
+    .btn svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(12, 104, 85, .32);
+      outline-offset: 2px;
+    }
+
+    .btn--primary {
+      min-width: 134px;
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 12px 24px -12px rgba(12, 104, 85, .62), inset 0 1px 0 rgba(255, 255, 255, .15);
+    }
+
+    .btn--secondary {
+      color: var(--ink-soft);
+      background: #fff;
+      border-color: var(--line-strong);
+      box-shadow: 0 2px 4px rgba(24, 58, 46, .04);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      box-shadow: none;
+    }
+
+    .btn .icon-check,
+    .btn.is-copied .icon-copy {
+      display: none;
+    }
+
+    .btn.is-copied {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+    }
+
+    .btn.is-copied .icon-check {
+      display: block;
+    }
+
+    .btn.is-copied:disabled {
+      opacity: 1;
+    }
+
+    .status {
+      display: flex;
+      flex: 1 1 180px;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      min-width: 0;
+      min-height: 22px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    .status::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      opacity: .85;
+    }
+
+    .status:empty::before {
+      display: none;
+    }
+
+    .status[data-tone="success"] {
+      color: var(--accent);
+    }
+
+    .status[data-tone="warning"] {
+      color: var(--warning);
+    }
+
+    .status[data-tone="error"] {
+      color: var(--danger);
+    }
+
+    /* 页脚 */
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding-top: 26px;
+      margin-top: auto;
+      color: #697970;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .page-footer svg {
+      flex: none;
+      width: 13px;
+      height: 13px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:not(:disabled):hover {
+        transform: translateY(-1px);
+      }
+
+      .btn--primary:not(:disabled):hover {
+        background: var(--accent-strong);
+        box-shadow: 0 16px 28px -12px rgba(12, 104, 85, .66), inset 0 1px 0 rgba(255, 255, 255, .15);
+      }
+
+      .btn--secondary:not(:disabled):hover {
+        color: var(--accent);
+        background: #fbfdfb;
+        border-color: #acc2b7;
+      }
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(0) scale(.985);
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 22px clamp(14px, 4vw, 20px) 20px;
+      }
+
+      .hero {
+        margin-bottom: 14px;
+      }
+
+      .hero-title {
+        font-size: clamp(21px, 5.6vw, 23px);
+        line-height: 1.35;
+      }
+
+      .hero-lead {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .converter {
+        padding: 15px 14px 16px;
+        border-radius: 20px;
+      }
+
+      .rulebar {
+        margin-bottom: 14px;
+      }
+
+      .rulebar-label {
+        display: none;
+      }
+
+      .rules {
+        gap: 5px;
+      }
+
+      .rule {
+        gap: 5px;
+        padding: 4px 7px;
+        border-radius: 7px;
+      }
+
+      .rule code {
+        font-size: 11.5px;
+      }
+
+      .rule-arrow {
+        font-size: 10px;
+      }
+
+      .editors {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .editor {
+        border-radius: 14px;
+      }
+
+      .editor-head {
+        padding: 13px 14px 0;
+      }
+
+      .editor-title {
+        font-size: 13px;
+      }
+
+      .editor textarea {
+        height: 190px;
+        padding: 10px 14px 14px;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 11px;
+        margin-top: 16px;
+      }
+
+      .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 50px;
+        padding: 0 16px;
+        font-size: 15px;
+        border-radius: 13px;
+      }
+
+      .status {
+        flex: none;
+        justify-content: center;
+        min-height: 20px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .page-footer {
+        padding-top: 20px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <section class="hero">
+        <h1 class="hero-title">XML 特殊符号<span class="accent">转义</span></h1>
+        <p class="hero-lead">粘贴待处理文本，一键将 5 个 XML 特殊符号转换为对应的转义字符。</p>
+      </section>
+
+      <section class="converter" aria-label="XML 特殊符号转义工具">
+        <div class="rulebar">
+          <span class="rulebar-label">转义规则</span>
+          <ul class="rules" aria-label="五个 XML 特殊符号及其对应的转义字符">
+            <li class="rule"><code>&amp;</code><span class="rule-arrow" aria-hidden="true">→</span><code class="rule-entity">&amp;amp;</code></li>
+            <li class="rule"><code>&lt;</code><span class="rule-arrow" aria-hidden="true">→</span><code class="rule-entity">&amp;lt;</code></li>
+            <li class="rule"><code>&gt;</code><span class="rule-arrow" aria-hidden="true">→</span><code class="rule-entity">&amp;gt;</code></li>
+            <li class="rule"><code>&quot;</code><span class="rule-arrow" aria-hidden="true">→</span><code class="rule-entity">&amp;quot;</code></li>
+            <li class="rule"><code>&#39;</code><span class="rule-arrow" aria-hidden="true">→</span><code class="rule-entity">&amp;apos;</code></li>
+          </ul>
+        </div>
+
+        <div class="editors">
+          <section class="editor" aria-labelledby="inputTitle">
+            <div class="editor-head">
+              <label class="editor-title" id="inputTitle" for="inputText">
+                <span class="editor-index" aria-hidden="true">01</span>
+                <span>待处理文本</span>
+              </label>
+              <span class="char-count" id="inputCount">0 字符</span>
+            </div>
+            <textarea id="inputText" name="inputText" placeholder="在这里粘贴待处理的 XML 或文本…" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="inputCount"></textarea>
+          </section>
+
+          <section class="editor editor--result" aria-labelledby="outputTitle">
+            <div class="editor-head">
+              <label class="editor-title" id="outputTitle" for="outputText">
+                <span class="editor-index" aria-hidden="true">02</span>
+                <span>转义结果</span>
+              </label>
+              <span class="char-count" id="outputCount">0 字符</span>
+            </div>
+            <textarea id="outputText" name="outputText" readonly placeholder="转义结果会显示在这里" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="outputCount"></textarea>
+          </section>
+        </div>
+
+        <div class="actions">
+          <div class="button-group">
+            <button class="btn btn--primary" id="replaceBtn" type="button" title="替换特殊符号（Ctrl + Enter）">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h13"></path>
+                <path d="m13 3 4 4-4 4"></path>
+                <path d="M20 17H7"></path>
+                <path d="m11 13-4 4 4 4"></path>
+              </svg>
+              <span>替换</span>
+            </button>
+            <button class="btn btn--secondary" id="copyBtn" type="button" title="复制转义结果" disabled>
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="11" height="11" x="9" y="9" rx="2"></rect>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7"></path>
+              </svg>
+              <span id="copyLabel">复制</span>
+            </button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="16" height="11" x="4" y="10" rx="2"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+      </svg>
+      <span>完全离线可用 · 文本不会离开此设备</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var XML_ENTITIES = Object.freeze({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&apos;"
+      });
+      var SPECIAL_CHARS = /[&<>"']/g;
+      var COPY_RESET_DELAY = 1800;
+
+      var inputEl = document.getElementById("inputText");
+      var outputEl = document.getElementById("outputText");
+      var inputCountEl = document.getElementById("inputCount");
+      var outputCountEl = document.getElementById("outputCount");
+      var replaceBtn = document.getElementById("replaceBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var copyLabelEl = document.getElementById("copyLabel");
+      var statusEl = document.getElementById("status");
+
+      var hasResult = false;
+      var copyResetTimer = 0;
+
+      function formatNumber(value) {
+        return value.toLocaleString("zh-CN");
+      }
+
+      function updateCounts() {
+        inputCountEl.textContent = formatNumber(inputEl.value.length) + " 字符";
+        outputCountEl.textContent = formatNumber(outputEl.value.length) + " 字符";
+      }
+
+      function setStatus(message, tone) {
+        statusEl.textContent = message;
+        if (tone && tone !== "info") {
+          statusEl.dataset.tone = tone;
+        } else {
+          delete statusEl.dataset.tone;
+        }
+      }
+
+      function resetCopyState() {
+        window.clearTimeout(copyResetTimer);
+        copyBtn.classList.remove("is-copied");
+        copyLabelEl.textContent = "复制";
+        copyBtn.title = "复制转义结果";
+      }
+
+      // 单次扫描，避免把已生成的实体再次转义。
+      function escapeXml(text) {
+        var replacements = 0;
+        var escaped = text.replace(SPECIAL_CHARS, function (character) {
+          replacements += 1;
+          return XML_ENTITIES[character];
+        });
+        return { escaped: escaped, replacements: replacements };
+      }
+
+      function replaceText() {
+        resetCopyState();
+        var raw = inputEl.value;
+
+        if (raw === "") {
+          outputEl.value = "";
+          hasResult = false;
+          copyBtn.disabled = true;
+          updateCounts();
+          setStatus("请先输入待处理文本。", "warning");
+          inputEl.focus();
+          return;
+        }
+
+        var conversion = escapeXml(raw);
+        outputEl.value = conversion.escaped;
+        hasResult = true;
+        copyBtn.disabled = false;
+        updateCounts();
+
+        if (conversion.replacements === 0) {
+          setStatus("未发现需要转义的特殊符号，结果与原文一致。", "info");
+        } else {
+          setStatus("已替换 " + formatNumber(conversion.replacements) + " 个特殊符号。", "success");
+        }
+      }
+
+      // 当 Clipboard API 不可用时（例如部分浏览器直接打开本地文件）的兼容方案。
+      function fallbackCopy(text) {
+        var previouslyFocused = document.activeElement;
+        var succeeded = false;
+
+        try {
+          outputEl.focus({ preventScroll: true });
+          outputEl.select();
+          outputEl.setSelectionRange(0, text.length);
+          succeeded = document.execCommand("copy");
+        } catch (error) {
+          succeeded = false;
+        }
+
+        if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+          previouslyFocused.focus({ preventScroll: true });
+        }
+        return succeeded;
+      }
+
+      async function copyResult() {
+        var text = outputEl.value;
+        if (!hasResult || text === "") {
+          return;
+        }
+
+        var succeeded = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(text);
+            succeeded = true;
+          } catch (error) {
+            succeeded = false;
+          }
+        }
+
+        if (!succeeded) {
+          succeeded = fallbackCopy(text);
+        }
+
+        if (succeeded) {
+          copyBtn.classList.add("is-copied");
+          copyLabelEl.textContent = "已复制";
+          copyBtn.title = "已复制到剪贴板";
+          setStatus("转义结果已复制到剪贴板。", "success");
+          window.clearTimeout(copyResetTimer);
+          copyResetTimer = window.setTimeout(resetCopyState, COPY_RESET_DELAY);
+        } else {
+          setStatus("自动复制失败，请选中结果后手动复制。", "error");
+          outputEl.focus({ preventScroll: true });
+          outputEl.select();
+        }
+      }
+
+      inputEl.addEventListener("input", function () {
+        updateCounts();
+
+        if (hasResult) {
+          outputEl.value = "";
+          hasResult = false;
+          copyBtn.disabled = true;
+          resetCopyState();
+          updateCounts();
+          setStatus("输入已更改，请重新点击「替换」。", "info");
+        } else if (statusEl.textContent !== "") {
+          setStatus("");
+        }
+      });
+
+      inputEl.addEventListener("keydown", function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !event.isComposing) {
+          event.preventDefault();
+          replaceText();
+        }
+      });
+
+      replaceBtn.addEventListener("click", replaceText);
+      copyBtn.addEventListener("click", copyResult);
+
+      updateCounts();
+    })();
+  </script>
+</body>
+</html>
