@@ -167,7 +167,7 @@
                 <level>1</level>
                 <css>1</css>
                 <widget>1</widget>
-                <path>_TEXT*0|[_REPL_]&lt;span class=&quot;tag-label__name*#&lt;span class=&quot;tag-label__name|[_REPL_]&lt;span class=&quot;adult-cover-layer*&lt;img src=&quot;https://s3.bmp.ovh/2026/12/09/7RYrxNmz.png&quot;&gt;&lt;span class=&quot;adult-cover-layer|_HTML*0|catalog-page__body*0|book-list-grid book-feature-grid*0|book-feature__link*999|(book-title book-feature__title*0|@+book-feature__meta book-meta*0|@+book-list-tags book-feature__tags*0|@,@href,img*0|@src)</path>
+                <path>_TEXT*0|[_REPL_]&lt;span class=&quot;tag-label__name*#&lt;span class=&quot;tag-label__name|[_REPL_]&lt;span class=&quot;adult-cover-layer*&lt;img src=&quot;https://s3.bmp.ovh/2026/12/09/7RYrxNmz.png&quot;&gt;&lt;span class=&quot;adult-cover-layer|_HTML*0|catalog-page__body*0|book-list-grid book-feature-grid*0|book-feature__link*999|(book-title book-feature__title*0|@+book-feature__meta book-meta*0|@+book-list-tags book-feature__tags*0|@,@href,book-cover *0|img*-1|@src)</path>
                 <tag>iconLinkList</tag>
                 <type>2</type>
                 <checkText>null</checkText>
@@ -234,7 +234,7 @@
                 <level>2</level>
                 <css>1</css>
                 <widget>3</widget>
-                <path>_TEXT*0|[_REPL_]&lt;span class=&quot;adult-cover-layer*&lt;img src=&quot;https://s3.bmp.ovh/2026/12/09/7RYrxNmz.png&quot;&gt;&lt;span class=&quot;adult-cover-layer|_HTML*0|page_heroInner__wMTL_*0|img*0|@src</path>
+                <path>_TEXT*0|[_REPL_]&lt;span class=&quot;adult-cover-layer*&lt;img src=&quot;https://s3.bmp.ovh/2026/12/09/7RYrxNmz.png&quot;&gt;&lt;span class=&quot;adult-cover-layer|_HTML*0|page_heroInner__wMTL_*0|adult-cover-layer*0|_GOBACK*1|img*-1|@src</path>
                 <tag>cover</tag>
                 <type>0</type>
                 <checkText>null</checkText>
