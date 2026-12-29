@@ -162,7 +162,7 @@
                 <level>1</level>
                 <css>1</css>
                 <widget>1</widget>
-                <path>^bodywrap|gallary_wrap*0|ul*0|li*999|(pic_box*0|a*0|@title+info*0|info_col*0|@,pic_box*0|a*0|@href,pic_box*0|a*0|img*0|@src)</path>
+                <path>_TEXT*0|[_REPL_][*【|[_REPL_]]*】|_HTML*0|^bodywrap|gallary_wrap*0|ul*0|li*999|(pic_box*0|a*0|@title+info*0|info_col*0|@,pic_box*0|a*0|@href,pic_box*0|a*0|img*0|@src)</path>
                 <tag>iconLinkList</tag>
                 <type>2</type>
                 <checkText>null</checkText>
@@ -217,7 +217,7 @@
                 <level>1</level>
                 <css>2</css>
                 <widget>1</widget>
-                <path>^bodywrap|gallary_wrap*0|ul*0|li*999|(pic_box*0|a*0|@title+info*0|info_col*0|@|_TEXT*0|[_REPL_]&lt;em&gt;*|[_REPL_]&lt;/em&gt;*,pic_box*0|a*0|@href,pic_box*0|a*0|img*0|@src)</path>
+                <path>_TEXT*0|[_REPL_][*【|[_REPL_]]*】|_HTML*0|^bodywrap|gallary_wrap*0|ul*0|li*999|(pic_box*0|a*0|@title+info*0|info_col*0|@|_TEXT*0|[_REPL_]&lt;em&gt;*|[_REPL_]&lt;/em&gt;*,pic_box*0|a*0|@href,pic_box*0|a*0|img*0|@src)</path>
                 <tag>iconLinkList</tag>
                 <type>2</type>
                 <checkText>null</checkText>
@@ -273,7 +273,7 @@
                 <level>2</level>
                 <css>1</css>
                 <widget>2</widget>
-                <path>asTBcell uwthumb*0|img*0|@alt</path>
+                <path>asTBcell uwthumb*0|img*0|@alt|_TEXT*0|[_TO-ZH-CN_]*</path>
                 <tag>title</tag>
                 <type>0</type>
                 <checkText>null</checkText>
@@ -295,7 +295,7 @@
                 <level>2</level>
                 <css>1</css>
                 <widget>4</widget>
-                <path>asTBcell uwconn*0|label*0|@+asTBcell uwconn*0|label*1|@+asTBcell uwconn*0|addtags*0|@+asTBcell uwconn*0|p*0|@</path>
+                <path>asTBcell uwconn*0|label*0|@|_TEXT*0|[_TO-ZH-CN_]*+asTBcell uwconn*0|label*1|@|_TEXT*0|[_TO-ZH-CN_]*+asTBcell uwconn*0|label*3|@|_TEXT*0|[_TO-ZH-CN_]*+_TEXT*0|[_REPL_]&lt;/a&gt;*&lt;/a&gt;#|_HTML*0|asTBcell uwconn*0|addtags*0|_REMOVE-C*btnNarrow|@|_TEXT*0|[_REPL_]# # #*|[_REPL_]# #*|[_TO-ZH-CN_]*+asTBcell uwconn*0|p*-1|@|_TEXT*0|[_TO-ZH-CN_]*</path>
                 <tag>intro</tag>
                 <type>0</type>
                 <checkText>null</checkText>
