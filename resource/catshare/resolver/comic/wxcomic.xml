@@ -5,7 +5,7 @@
         <!--解析器的基本信息-->
         <basicInfo>
             <name>wxcomic</name>
-            <version>20261120_StupidDoll</version>
+            <version>20261231_StupidDoll</version>
             <baseUrl>https://8comic.44422444.xyz</baseUrl>
             <startUrl>https://8comic.44422444.xyz/comic/u-1.html</startUrl>
             <type>comic</type>
@@ -18,7 +18,7 @@
         
         <!--查询规则-->
         <searchRule>
-            <action>https://8comic-search.44422444.xyz/search/?key=</action>
+            <action>https://8comic.44422444.xyz/search/?key=</action>
             <method>Get</method>
             <inputName>null</inputName>
             <inputFormatParam>null</inputFormatParam>
